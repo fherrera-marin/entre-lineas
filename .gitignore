@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secretos y datos locales
+.env
+db.sqlite3
+media/
+staticfiles/
+
+# Windows / WSL
+*:Zone.Identifier
