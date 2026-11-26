@@ -19,7 +19,7 @@ class User(AbstractUser):
     )
 
     bio = models.TextField("Biografía", blank=True, null=True)
-    avatar = models.ImageField("Avatar", upload_to="avatars/", blank=True, null=True)
+    avatar = models.ImageField("Avatar", upload_to="avatars/", blank=True)
 
     class Meta:
         verbose_name = "Usuario"

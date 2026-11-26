@@ -47,6 +47,9 @@ INSTALLED_APPS = [
 
     # Apps propias
     "accounts",
+    "articles",
+    "Comment",
+    "editorial",
 ]
 
 MIDDLEWARE = [
