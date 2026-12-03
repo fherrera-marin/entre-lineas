@@ -1,0 +1,17 @@
+{
+  "name": "articulos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass:watch": "sass --watch backend/static/scss/styles.scss:backend/static/css/styles.css",
+    "sass:build": "sass --style=compressed --no-source-map backend/static/scss/styles.scss:backend/static/css/styles.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

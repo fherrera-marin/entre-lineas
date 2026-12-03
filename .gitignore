@@ -11,3 +11,8 @@ staticfiles/
 
 # Windows / WSL
 *:Zone.Identifier
+
+node_modules/
+
+#Static files
+staticfiles/
