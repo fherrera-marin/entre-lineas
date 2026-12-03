@@ -1,0 +1,26 @@
+{% extends "core/layout/layout.html" %}
+
+{% block head_title %}Mis artículos{% endblock head_title %}
+
+{% block page_content %}
+    <h1 class="mb-4">Mis artículos</h1>
+
+    <div class="mb-4">
+        <a href="?" class="btn btn-outline-primary {% if not request.GET.status %}active{% endif %}">Todos</a>
+        <a href="?status=draft" class="btn btn-outline-primary {% if request.GET.status == 'draft' %}active{% endif %}">Borradores</a>
+        <a href="?status=in_review" class="btn btn-outline-primary {% if request.GET.status == 'in_review' %}active{% endif %}">En revisión</a>
+        <a href="?status=published" class="btn btn-outline-primary {% if request.GET.status == 'published' %}active{% endif %}  ">Publicados</a>
+    </div>
+
+    {% if articles %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for article in articles %}
+        <div class="col">
+            {% include "_includes/_article_card.html" with article=article %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-body-secondary">Aún no has escrito ningún artículo.</p>
+    {% endif %}
+{% endblock page_content %}

@@ -1,0 +1,19 @@
+{% extends "core/layout/layout.html" %}
+
+{% block head_title %}Panel del editor{% endblock head_title %}
+
+{% block page_content %}
+    <h1 class="mb-4">Panel del editor</h1>
+
+    {% if articles %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for article in articles %}
+        <div class="col">
+            {% include "_includes/_article_card.html" with article=article %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-body-secondary">No hay artículos en revisión.</p>
+    {% endif %}
+{% endblock page_content %}

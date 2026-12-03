@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Tag, Article
+from .models import Category, Tag, Article, Like
 from editorial.models import Review
 from Comment.models import Comment
 
@@ -45,3 +45,10 @@ class ArticleAdmin(admin.ModelAdmin):
 
 
 
+
+
+@admin.register(Like)
+class LikeAdmin(admin.ModelAdmin):
+    list_display = ("article", "user", "created_at")
+    list_select_related = ("article", "user")
+    search_fields = ("article__title", "user__username")

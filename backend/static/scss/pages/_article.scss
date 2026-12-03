@@ -1,0 +1,559 @@
+@use "../abstracts" as *;
+
+// Página de detalle de artículo
+
+// Barra superior: "Volver" a la izquierda, "Editar" a la derecha
+.article-detail__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; // en móvil, si no caben, las acciones bajan de línea
+  gap: $spacer;
+  margin-bottom: $spacer * 1.5;
+}
+
+// Grupo de acciones del autor (Editar + Mandar a revisión)
+.article-detail__actions {
+  display: flex;
+  align-items: center;
+  gap: $spacer * 0.5;
+}
+
+// Botón editar: violeta suave en reposo, relleno al pasar el ratón
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacer * 0.375;
+  padding: ($spacer * 0.375) ($spacer * 0.875);
+  border-radius: $radius-pill;
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  font-family: inherit; // un <button> no hereda la fuente por defecto
+  text-decoration: none;
+  border: 0;            // ni el borde gris del navegador
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-primary;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.25rem rgba($color-primary, 0.25);
+  }
+
+  // Variante principal: violeta relleno desde el principio
+  &--primary {
+    background-color: $color-primary;
+    color: #fff;
+    box-shadow: 0 0.5rem 1.25rem -0.5rem rgba($color-primary, 0.6);
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-primary-dark;
+    }
+  }
+}
+
+.article-detail__back {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  color: $color-muted;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-primary;
+  }
+}
+
+.article-detail__header {
+  margin-bottom: $spacer * 2;
+}
+
+.article-detail__category {
+  display: inline-block;
+  margin-bottom: $spacer;
+  padding: ($spacer * 0.25) ($spacer * 0.875);
+  border-radius: $radius-pill;
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-size: 0.8125rem;
+  font-weight: $font-weight-semibold;
+}
+
+.article-detail__title {
+  margin-bottom: $spacer;
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.article-detail__lead {
+  margin-bottom: $spacer * 1.5;
+  font-size: 1.125rem;
+  color: $color-muted;
+
+  @include mq(md) {
+    font-size: 1.25rem;
+  }
+}
+
+.article-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: $spacer * 0.75;
+  padding-top: $spacer * 1.25;
+  border-top: 1px solid $color-border;
+}
+
+.article-detail__avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+
+  &--initial {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $gradient-brand;
+    color: #fff;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.article-detail__author {
+  display: block;
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+}
+
+.article-detail__info {
+  font-size: 0.875rem;
+  color: $color-muted;
+}
+
+.article-detail__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: $spacer * 2.5;
+  border-radius: $radius * 2;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgba($color-ink, 0.35);
+}
+
+// Texto del artículo: tamaño y interlineado cómodos para leer
+.article-detail__body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+
+  @include mq(md) {
+    font-size: 1.125rem;
+  }
+
+  p {
+    margin-bottom: $spacer * 1.5;
+  }
+
+  // Letra capital en el primer párrafo
+  > p:first-child::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    font-size: 3.4em;
+    font-weight: $font-weight-bold;
+    line-height: 0.8;
+    color: $color-primary;
+  }
+}
+
+.article-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer * 0.5;
+  margin: ($spacer * 2) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: ($spacer * 0.25) ($spacer * 0.75);
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    font-size: 0.8125rem;
+    font-weight: $font-weight-semibold;
+    color: $color-muted;
+  }
+}
+
+// Caja del autor
+.author-box {
+  display: flex;
+  gap: $spacer;
+  margin-top: $spacer * 3;
+  padding: $spacer * 1.5;
+  border-radius: $radius * 1.5;
+  background-color: $color-bg-subtle;
+
+  .article-detail__avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+  }
+}
+
+.author-box__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+.author-box__name {
+  display: block;
+  font-weight: $font-weight-bold;
+  color: $color-ink;
+}
+
+.author-box__bio {
+  margin: ($spacer * 0.25) 0 0;
+  font-size: 0.9375rem;
+  color: $color-muted;
+}
+
+// Comentarios
+.comments {
+  margin-top: $spacer * 3.5;
+  padding-top: $spacer * 2;
+  border-top: 1px solid $color-border;
+}
+
+.comments__title {
+  display: flex;
+  align-items: center;
+  gap: $spacer * 0.5;
+  margin-bottom: $spacer * 1.5;
+  font-size: 1.375rem;
+}
+
+.comments__count {
+  padding: 0 ($spacer * 0.625);
+  border-radius: $radius-pill;
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.comment {
+  display: flex;
+  gap: $spacer * 0.75;
+
+  & + & {
+    margin-top: $spacer * 1.25;
+  }
+}
+
+.comment__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba($color-primary, 0.12);
+  color: $color-primary;
+  font-size: 0.875rem;
+  font-weight: $font-weight-bold;
+}
+
+.comment__content {
+  flex: 1;
+  min-width: 0;
+  padding: ($spacer * 0.75) $spacer;
+  border-radius: 0 $radius $radius $radius;
+  background-color: $color-bg-subtle;
+}
+
+.comment__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 ($spacer * 0.5);
+  margin-bottom: $spacer * 0.25;
+
+  time {
+    font-size: 0.8125rem;
+    color: $color-muted;
+  }
+}
+
+.comment__author {
+  font-weight: $font-weight-semibold;
+  font-size: 0.9375rem;
+  color: $color-ink;
+}
+
+.comment__body {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.comments__empty {
+  padding: ($spacer * 1.5) $spacer;
+  border: 1px dashed $color-border;
+  border-radius: $radius * 1.5;
+  text-align: center;
+  color: $color-muted;
+}
+
+.comments__form,
+.comments__login {
+  margin-top: $spacer * 2;
+}
+
+.comments__login {
+  color: $color-muted;
+}
+
+.comment {
+  // El header es sticky: evita que el comentario quede tapado al saltar al ancla
+  scroll-margin-top: 6rem;
+}
+
+// Enlaces de categoría y autor a sus filtros
+a.article-detail__category {
+  text-decoration: none;
+
+  &:hover {
+    background-color: rgba($color-primary, 0.16);
+  }
+}
+
+a.article-detail__author {
+  text-decoration: none;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+// Botón "Me gusta"
+.like {
+  margin-top: $spacer * 2;
+  // El header es sticky: evita que quede tapado al volver al ancla
+  scroll-margin-top: 6rem;
+}
+
+.like__button {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacer * 0.5;
+  padding: ($spacer * 0.5) ($spacer * 1.125);
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  background-color: $color-bg;
+  color: $color-ink;
+  font-weight: $font-weight-semibold;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+
+  svg {
+    color: #e0245e;
+  }
+
+  &:hover {
+    border-color: rgba(#e0245e, 0.4);
+    background-color: rgba(#e0245e, 0.06);
+    color: $color-ink;
+  }
+
+  // Corazón lleno cuando el usuario ya ha dado "Me gusta" (lo cambia like.js)
+  &--active {
+    border-color: rgba(#e0245e, 0.4);
+    background-color: rgba(#e0245e, 0.08);
+    color: #c81e52;
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+}
+
+.like__count {
+  padding-left: $spacer * 0.5;
+  border-left: 1px solid $color-border;
+  color: $color-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+// Artículos relacionados al final
+.related {
+  padding-top: $spacer * 3;
+  border-top: 1px solid $color-border;
+}
+
+// Panel de revisión del editor (al final del artículo)
+.review-panel {
+  margin-top: $spacer * 3;
+  padding: $spacer * 1.5;
+  border: 1px solid rgba($color-primary, 0.25);
+  border-radius: $radius * 1.5;
+  background-color: $color-bg-subtle;
+  // El header es sticky: sin esto, al saltar con "Revisar ↓" el título quedaría tapado
+  scroll-margin-top: 6rem;
+}
+
+.review-panel__title {
+  margin-bottom: $spacer * 0.25;
+  font-size: 1.25rem;
+}
+
+.review-panel__hint {
+  margin-bottom: $spacer * 1.25;
+  font-size: 0.875rem;
+  color: $color-muted;
+}
+
+.review-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer * 0.5;
+}
+
+// Botones de decisión: un solo estilo base, el color lo pone cada modificador
+.btn-decision {
+  --decision-color: #{$color-primary};
+  padding: ($spacer * 0.5) ($spacer * 1.125);
+  border: 1px solid var(--decision-color);
+  border-radius: $radius-pill;
+  background-color: transparent;
+  color: var(--decision-color);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--decision-color);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--decision-color);
+    outline-offset: 2px;
+  }
+
+  &--approved {
+    --decision-color: #198754;
+    // Aprobar es la acción principal: rellena desde el principio
+    background-color: var(--decision-color);
+    color: #fff;
+  }
+
+  &--modification_requested {
+    --decision-color: #b45309;
+  }
+
+  &--rejected {
+    --decision-color: #dc3545;
+    // Rechazar es la acción más drástica: separada de las otras dos
+    margin-left: auto;
+  }
+}
+
+// Aviso de la última revisión (lo ve el autor encima del título).
+// El color depende de la decisión, igual que los botones .btn-decision
+.review-notice {
+  --notice-color: #{$color-primary};
+  display: flex;
+  gap: $spacer * 0.875;
+  margin-bottom: $spacer * 2;
+  padding: $spacer * 1.125;
+  border: 1px solid color-mix(in srgb, var(--notice-color) 22%, transparent);
+  border-left: 4px solid var(--notice-color);
+  border-radius: $radius;
+  background-color: color-mix(in srgb, var(--notice-color) 6%, #fff);
+
+  &--approved {
+    --notice-color: #198754;
+  }
+
+  &--modification_requested {
+    --notice-color: #b45309;
+  }
+
+  &--rejected {
+    --notice-color: #dc3545;
+  }
+}
+
+.review-notice__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--notice-color) 14%, transparent);
+  color: var(--notice-color);
+}
+
+.review-notice__content {
+  flex: 1;
+  min-width: 0; // deja que el feedback largo haga wrap
+}
+
+.review-notice__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ($spacer * 0.25) ($spacer * 0.625);
+  min-height: 2.25rem; // alineado con el icono cuando no hay feedback
+}
+
+.review-notice__label {
+  font-size: 0.75rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+.review-notice__badge {
+  padding: ($spacer * 0.125) ($spacer * 0.625);
+  border-radius: $radius-pill;
+  background-color: var(--notice-color);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: $font-weight-semibold;
+}
+
+.review-notice__date {
+  font-size: 0.8125rem;
+  color: $color-muted;
+}
+
+.review-notice__feedback {
+  margin: ($spacer * 0.5) 0 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: $color-text;
+  overflow-wrap: anywhere;
+}

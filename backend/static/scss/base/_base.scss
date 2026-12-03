@@ -1,0 +1,24 @@
+@use "sass:color";
+@use "../abstracts" as *;
+
+// Se pasan la fuente y los colores de marca a Bootstrap mediante sus variables CSS,
+// así utilidades como .text-primary, enlaces, formularios, etc. los heredan.
+:root {
+  --bs-body-font-family: #{$font-family-base};
+  --bs-body-color: #{$color-text};
+  --bs-body-bg: #{$color-bg};
+  --bs-emphasis-color: #{$color-ink};
+  --bs-secondary-color: #{$color-muted};
+  --bs-border-color: #{$color-border};
+
+  --bs-primary: #{$color-primary};
+  --bs-primary-rgb: #{color.channel($color-primary, "red", $space: rgb)}, #{color.channel($color-primary, "green", $space: rgb)}, #{color.channel($color-primary, "blue", $space: rgb)};
+  --bs-link-color: #{$color-primary};
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color: #{$color-primary-dark};
+  --bs-focus-ring-color: #{rgba($color-primary, 0.25)};
+}
+
+::selection {
+  background-color: rgba($color-accent, 0.3);
+}

@@ -1,0 +1,33 @@
+@use "../abstracts" as *;
+
+// Campos de Bootstrap/crispy con los colores de la marca
+.form-label {
+  font-weight: $font-weight-semibold;
+  font-size: 0.9375rem;
+  color: $color-ink;
+}
+
+.form-control,
+.form-select {
+  border-color: $color-border;
+  border-radius: $radius;
+  padding: ($spacer * 0.625) ($spacer * 0.875);
+
+  &:focus {
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 0 0 0.25rem rgba($color-primary, 0.15);
+  }
+
+  &::placeholder {
+    color: $color-line;
+  }
+}
+
+.form-check-input:checked {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+.form-text {
+  color: $color-muted;
+}

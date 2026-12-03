@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+// Pie de página en azul noche con un resplandor violeta, como el logo
+body > footer {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ink;
+  color: rgba(#fff, 0.65);
+  font-size: 0.875rem;
+
+  // Resplandor violeta
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 50% -120px auto;
+    width: 480px;
+    height: 240px;
+    transform: translateX(50%);
+    background: radial-gradient(closest-side, rgba($color-primary, 0.45), transparent);
+    pointer-events: none;
+  }
+
+  // Línea con el degradado de marca arriba
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: $gradient-brand;
+  }
+
+  > .container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacer * 0.75;
+    padding-block: $spacer * 2;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  > .container > span {
+    font-weight: $font-weight-semibold;
+    color: #fff;
+  }
+
+  nav {
+    display: flex;
+    gap: $spacer * 1.5;
+  }
+
+  nav a {
+    color: rgba(#fff, 0.65);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+    }
+  }
+}

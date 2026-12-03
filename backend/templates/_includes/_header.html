@@ -1,0 +1,70 @@
+{% load static %}
+{% with current=request.resolver_match.url_name %}
+<header>
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a href="{% url 'home' %}" class="navbar-brand">
+                <img src="{% static 'img/logo-mark.png' %}" alt="" width="40" height="40">
+                <span>Entre <span class="text-primary">Líneas</span></span>
+            </a>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                {% if request.user.is_authenticated %}
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item dropdown user-menu">
+                        <a href="#"
+                           class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                           id="userMenu"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            {% if request.user.avatar %}
+                            <img src="{{ request.user.avatar.url }}" alt="" width="32" height="32" class="user-menu__avatar rounded-circle object-fit-cover">
+                            {% else %}
+                            <img src="{% static 'img/avatar-default.svg' %}" alt="" width="32" height="32" class="user-menu__avatar rounded-circle">
+                            {% endif %}
+                            <span>{{ request.user.username }}</span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                            <li class="dropdown-header">
+                                <span class="d-block fw-semibold text-body">{{ request.user.get_full_name|default:request.user.username }}</span>
+                                {% if request.user.email %}<small>{{ request.user.email }}</small>{% endif %}
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{%url 'articles:my-articles'%}">Mis artículos</a></li>
+                            {% if request.user.is_editor %}
+                            <li><a class="dropdown-item" href="{% url 'editorial:editor-panel' %}">Panel editor</a></li>
+                            {% endif %}
+                            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Mi perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="{% url 'accounts:logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                {% endif %}
+
+                {% if not request.user.is_authenticated %}
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item my-2 my-lg-0">
+                        <a href="{% url 'accounts:login' %}" class="btn btn-primary">Iniciar sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'accounts:register' %}" class="nav-link"{% if current == 'register' %} aria-current="page"{% endif %}>Registrarse</a>
+                    </li>
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</header>
+{% endwith %}

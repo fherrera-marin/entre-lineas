@@ -1,0 +1,161 @@
+@use "../abstracts" as *;
+
+// Card de artículo (portada y listados)
+.article-card {
+  --bs-card-border-color: #{$color-border};
+  --bs-card-border-radius: #{$radius * 1.5};
+  --bs-card-inner-border-radius: #{$radius * 1.5};
+  --bs-card-spacer-x: #{$spacer * 1.5};
+  --bs-card-spacer-y: #{$spacer * 1.5};
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  // Línea de marca arriba, aparece al pasar el ratón
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: $gradient-brand;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba($color-primary, 0.25);
+    box-shadow: 0 1.25rem 2.5rem -1.25rem rgba($color-ink, 0.25);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+.article-card__cover {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.article-card__category {
+  align-self: flex-start;
+  margin-bottom: $spacer * 0.75;
+  padding: ($spacer * 0.25) ($spacer * 0.75);
+  border-radius: $radius-pill;
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-size: 0.75rem;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.02em;
+}
+
+.article-card__title {
+  margin-bottom: $spacer * 0.5;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .article-card:hover & a,
+  a:focus-visible {
+    color: $color-primary;
+  }
+
+  // El foco se muestra en toda la card, no solo en el título
+  a:focus-visible {
+    outline: none;
+  }
+}
+
+.article-card:has(.stretched-link:focus-visible) {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+.article-card__excerpt {
+  margin-bottom: $spacer * 1.25;
+  color: $color-muted;
+  font-size: 0.9375rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Autor + fecha, siempre pegados al fondo de la card
+.article-card__meta {
+  display: flex;
+  align-items: center;
+  gap: $spacer * 0.5;
+  margin-top: auto;
+  padding-top: $spacer;
+  border-top: 1px solid $color-border;
+  font-size: 0.8125rem;
+  color: $color-muted;
+
+  time {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
+.article-card__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $gradient-brand;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: $font-weight-bold;
+}
+
+.article-card__author {
+  font-weight: $font-weight-semibold;
+  color: $color-ink;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Categoría y autor son enlaces a sus filtros: van por encima del stretched-link
+.article-card__category,
+.article-card__author {
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+}
+
+.article-card__category:hover {
+  background-color: rgba($color-primary, 0.16);
+}
+
+.article-card__author:hover {
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+.article-card__likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #e0245e;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}

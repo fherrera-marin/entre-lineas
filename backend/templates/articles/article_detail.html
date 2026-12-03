@@ -1,0 +1,221 @@
+{% extends "core/layout/layout.html" %}
+{% load static crispy_forms_tags %}
+
+{% block head_title %}{{ article.title }} · Entre Líneas{% endblock head_title %}
+
+{% block page_content %}
+{% with author_name=article.author.get_full_name|default:article.author.username %}
+<article class="article-detail">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="article-detail__toolbar">
+                <a href="{% url 'home' %}" class="article-detail__back">&larr; Volver a los artículos</a>
+
+                {% if request.user.is_editor and article.status == article.Status.IN_REVIEW %}
+                <a href="#review" class="btn-edit">Revisar &darr;</a>
+                {% endif %}
+            
+                {% if article.is_editable and article.author == request.user %}
+                <div class="article-detail__actions">
+                    <a href="{% url 'articles:update' article.slug %}" class="btn-edit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                        </svg>
+                        Editar
+                    </a>
+
+                    <form method="post" action="{% url 'articles:submit-for-review' article.slug %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-edit btn-edit--primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m22 2-7 20-4-9-9-4Z"/>
+                                <path d="M22 2 11 13"/>
+                            </svg>
+                            Mandar a revisión
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+
+            <header class="article-detail__header">
+                
+                {% if last_review %}
+                <aside class="review-notice review-notice--{{ last_review.decision }}" aria-label="Última revisión editorial">
+                    <span class="review-notice__icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    <div class="review-notice__content">
+                        <div class="review-notice__header">
+                            <span class="review-notice__label">Última revisión</span>
+                            <span class="review-notice__badge">{{ last_review.get_decision_display }}</span>
+                            <time class="review-notice__date" datetime="{{ last_review.created_at|date:'c' }}">{{ last_review.created_at|date:"j \d\e F \d\e Y" }}</time>
+                        </div>
+                        {% if last_review.feedback %}
+                        <blockquote class="review-notice__feedback">{{ last_review.feedback|linebreaksbr }}</blockquote>
+                        {% endif %}
+                    </div>
+                </aside>
+                {% endif %}
+
+                <a href="{% url 'home' %}?category={{ article.category.slug }}" class="article-detail__category">{{ article.category }}</a>
+                <h1 class="article-detail__title">{{ article.title }}</h1>
+                {% if article.excerpt %}
+                <p class="article-detail__lead">{{ article.excerpt }}</p>
+                {% endif %}
+
+                <div class="article-detail__meta">
+                    {% if article.author.avatar %}
+                    <img src="{{ article.author.avatar.url }}" alt="" width="44" height="44" class="article-detail__avatar rounded-circle object-fit-cover">
+                    {% else %}
+                    <span class="article-detail__avatar article-detail__avatar--initial" aria-hidden="true">{{ author_name|first|upper }}</span>
+                    {% endif %}
+                    <div>
+                        <a href="{% url 'home' %}?author={{ article.author.username|urlencode }}" class="article-detail__author">{{ author_name }}</a>
+                        <span class="article-detail__info">
+                            <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"j \d\e F \d\e Y" }}</time>
+                            · {{ article.reading_time }} min de lectura
+                        </span>
+                    </div>
+                </div>
+            </header>
+        </div>
+    </div>
+
+    {% if article.cover %}
+    <div class="row justify-content-center">
+        <div class="col-xl-10">
+            <img src="{{ article.cover.url }}" alt="" class="article-detail__cover">
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="article-detail__body">
+                {{ article.body|linebreaks }}
+            </div>
+
+            {% if article.tags.all %}
+            <ul class="article-detail__tags" aria-label="Etiquetas">
+                {% for tag in article.tags.all %}
+                <li>#{{ tag.name }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if article.status == article.Status.PUBLISHED %}
+            <div id="like" class="like">
+                {% if request.user.is_authenticated %}
+                {% csrf_token %}
+                <button type="button" id="like-btn" data-url="{% url 'articles:like-ajax' article.slug %}" class="like__button{% if user_liked %} like__button--active{% endif %}" aria-pressed="{{ user_liked|yesno:'true,false' }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Me gusta
+                    <span id="like-count" class="like__count">{{ likes_count }}</span>
+                </button>
+                {% else %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="like__button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Me gusta
+                    <span class="like__count">{{ likes_count }}</span>
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if request.user.is_editor and article.status == article.Status.IN_REVIEW %}
+            <section id="review" class="review-panel" aria-labelledby="review-title">
+                <h2 id="review-title" class="review-panel__title">Revisión editorial</h2>
+                <p class="review-panel__hint">El feedback es obligatorio si pides cambios o rechazas el artículo.</p>
+
+                <form method="post" action="{% url 'editorial:make' article.slug %}">
+                    {% csrf_token %}
+
+                    {{ review_form.feedback|as_crispy_field }}
+
+                    <div class="review-panel__actions">
+                        {% for value, label in decisions %}
+                        <button type="submit" name="decision" value="{{ value }}" class="btn-decision btn-decision--{{ value }}">
+                            {{ label }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </form>
+            </section>
+            {% endif %}
+
+            {% if article.author.bio %}
+            <aside class="author-box" aria-label="Sobre el autor">
+                <span class="article-detail__avatar article-detail__avatar--initial" aria-hidden="true">{{ author_name|first|upper }}</span>
+                <div>
+                    <span class="author-box__label">Escrito por</span>
+                    <span class="author-box__name">{{ author_name }}</span>
+                    <p class="author-box__bio">{{ article.author.bio }}</p>
+                </div>
+            </aside>
+            {% endif %}
+
+            <section class="comments" aria-labelledby="comments-title">
+                <h2 id="comments-title" class="comments__title">
+                    Comentarios <span class="comments__count">{{ comments|length }}</span>
+                </h2>
+
+                {% for comment in comments %}
+                {% with c_name=comment.author.get_full_name|default:comment.author.username %}
+                <div class="comment" id="comment-{{ comment.pk }}">
+                    <span class="comment__avatar" aria-hidden="true">{{ c_name|first|upper }}</span>
+                    <div class="comment__content">
+                        <div class="comment__header">
+                            <span class="comment__author">{{ c_name }}</span>
+                            <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|timesince }}</time>
+                        </div>
+                        <p class="comment__body">{{ comment.body|linebreaksbr }}</p>
+                    </div>
+                </div>
+                {% endwith %}
+                {% empty %}
+                <p class="comments__empty">Todavía no hay comentarios. ¡Sé el primero!</p>
+                {% endfor %}
+
+                {% if article.status == "published" %}
+                {% if request.user.is_authenticated %}
+                <form method="post" action="{% url 'comments:add' article.slug %}" class="comments__form">
+                    {% csrf_token %}
+                    <label for="{{ comment_form.body.id_for_label }}" class="form-label fw-semibold">{{ comment_form.body.label }}</label>
+                    {{ comment_form.body }}
+                    <div class="text-end mt-2">
+                        <button type="submit" class="btn btn-primary">Publicar comentario</button>
+                    </div>
+                </form>
+                {% else %}
+                <p class="comments__login">
+                    <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Inicia sesión</a> para dejar un comentario.
+                </p>
+                {% endif %}
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</article>
+
+{% if related_articles %}
+<section class="articles related" aria-labelledby="related-title">
+    <h2 id="related-title" class="articles__title">Más de {{ article.category }}</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for related in related_articles %}
+        <div class="col">
+            {% include "_includes/_article_card.html" with article=related %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endwith %}
+{% endblock page_content %}
+
+{% block extra_js %}
+<script src="{% static 'js/like.js' %}"></script>
+{% endblock extra_js %}

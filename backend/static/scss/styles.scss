@@ -1,0 +1,7 @@
+// Punto de entrada: se compila a static/css/styles.css
+// Bootstrap se carga desde el CDN en layout.html; aquí solo van estilos propios.
+
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";

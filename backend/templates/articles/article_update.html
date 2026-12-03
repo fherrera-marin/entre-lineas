@@ -1,0 +1,117 @@
+{% extends "core/layout/layout.html" %}
+{% load crispy_forms_tags %}
+
+{% block head_title %}Editar: {{ article.title }} · Entre Líneas{% endblock head_title %}
+
+{% block page_content %}
+<div class="editor">
+    <header class="editor__header">
+        <div>
+            <h1 class="editor__title">Editar artículo</h1>
+            <p class="editor__subtitle">Estado actual: {{ article.get_status_display }}</p>
+        </div>
+    </header>
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="row g-4">
+            {# Columna principal: contenido #}
+            <div class="col-lg-8">
+                <div class="editor-panel">
+                    {{ form.title|as_crispy_field }}
+
+                    <div class="editor__excerpt">
+                        {{ form.excerpt|as_crispy_field }}
+                        <small class="editor__counter" data-counter-for="{{ form.excerpt.id_for_label }}" data-max="200" aria-live="polite"></small>
+                    </div>
+
+                    {{ form.body|as_crispy_field }}
+                </div>
+            </div>
+
+            {# Columna lateral: ajustes y publicación #}
+            <div class="col-lg-4">
+                <div class="editor__sidebar">
+                    <div class="editor-panel">
+                        <h2 class="editor-panel__title">Portada</h2>
+                        <label for="{{ form.cover.id_for_label }}" class="cover-drop{% if article.cover %} has-image{% endif %}{% if form.cover.errors %} is-invalid{% endif %}">
+                            {% if article.cover %}
+                            <img class="cover-drop__preview" src="{{ article.cover.url }}" alt="">
+                            {% else %}
+                            <img class="cover-drop__preview" alt="" hidden>
+                            {% endif %}
+                            <span class="cover-drop__placeholder">
+                                <strong>{% if article.cover %}Cambiar imagen{% else %}Elige una imagen{% endif %}</strong>
+                                <small>JPG o PNG, máx. 2 MB · 16:9 recomendado</small>
+                            </span>
+                        </label>
+                        <input type="file" name="{{ form.cover.html_name }}" id="{{ form.cover.id_for_label }}" accept="image/*" class="visually-hidden">
+                        {% for error in form.cover.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="editor-panel">
+                        <h2 class="editor-panel__title">Clasificación</h2>
+                        {{ form.category|as_crispy_field }}
+
+                        <fieldset class="tag-picker">
+                            <legend class="form-label">{{ form.tags.label }}</legend>
+                            <div class="tag-picker__list">
+                                {% for checkbox in form.tags %}
+                                <span class="tag-picker__item">
+                                    {{ checkbox.tag }}
+                                    <label for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                                </span>
+                                {% endfor %}
+                            </div>
+                            {% for error in form.tags.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                            {% endfor %}
+                        </fieldset>
+                    </div>
+
+                    <div class="editor__actions">
+                        <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
+                        <a href="{% url 'articles:my-articles' %}" class="btn btn-link w-100">Cancelar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock page_content %}
+
+{% block extra_js %}
+<script>
+    // Contador de caracteres del extracto
+    document.querySelectorAll("[data-counter-for]").forEach((counter) => {
+        const field = document.getElementById(counter.dataset.counterFor);
+        const max = Number(counter.dataset.max);
+        if (!field) return;
+        const update = () => {
+            counter.textContent = `${field.value.length} / ${max}`;
+            counter.classList.toggle("is-near-limit", field.value.length > max * 0.9);
+        };
+        field.addEventListener("input", update);
+        update();
+    });
+
+    // Vista previa de la portada
+    const coverInput = document.getElementById("{{ form.cover.id_for_label }}");
+    const coverDrop = document.querySelector(".cover-drop");
+    coverInput?.addEventListener("change", () => {
+        const file = coverInput.files[0];
+        const preview = coverDrop.querySelector(".cover-drop__preview");
+        if (!file) return;
+        preview.src = URL.createObjectURL(file);
+        preview.hidden = false;
+        coverDrop.classList.add("has-image");
+    });
+</script>
+{% endblock extra_js %}

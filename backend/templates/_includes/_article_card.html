@@ -1,0 +1,33 @@
+{% comment %}
+Card de artículo. Uso:
+    {% include "_includes/_article_card.html" with article=article %}
+La columna/grilla la pone la página que lo incluye.
+{% endcomment %}
+{% with author_name=article.author.get_full_name|default:article.author.username %}
+<article class="card article-card h-100">
+    {% if article.cover %}
+    <img src="{{ article.cover.url }}" class="card-img-top article-card__cover" alt="">
+    {% endif %}
+    <div class="card-body d-flex flex-column">
+        <a href="{% url 'home' %}?category={{ article.category.slug }}" class="article-card__category">{{ article.category }}</a>
+        <h3 class="article-card__title">
+            <a href="{{ article.get_absolute_url }}" class="stretched-link">{{ article.title }}</a>
+        </h3>
+        <p class="article-card__excerpt">{{ article.excerpt|default:article.body|truncatewords:20 }}</p>
+
+        <footer class="article-card__meta">
+            <span class="article-card__avatar" aria-hidden="true">{{ author_name|first|upper }}</span>
+            <a href="{% url 'home' %}?author={{ article.author.username|urlencode }}" class="article-card__author">{{ author_name }}</a>
+            {% if article.published_at %}
+            <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"j M Y" }}</time>
+            {% endif %}
+            {% if article.likes_count %}
+            <span class="article-card__likes" title="Me gusta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span class="visually-hidden">Me gusta:</span>{{ article.likes_count }}
+            </span>
+            {% endif %}
+        </footer>
+    </div>
+</article>
+{% endwith %}

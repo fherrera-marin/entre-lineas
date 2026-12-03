@@ -1,0 +1,93 @@
+@use "../abstracts" as *;
+
+// Estilos de la página accounts
+
+// Página "Mi perfil"
+.profile-card,
+.profile-form {
+  padding: $spacer * 1.5;
+  border: 1px solid $color-border;
+  border-radius: $radius * 1.5;
+  background-color: $color-bg;
+}
+
+.profile-card {
+  text-align: center;
+
+  @include mq(lg) {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.profile-card__avatar {
+  width: 112px;
+  height: 112px;
+  margin-bottom: $spacer;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+}
+
+.profile-card__name {
+  margin-bottom: 0;
+  font-size: 1.375rem;
+}
+
+.profile-card__username {
+  margin-bottom: $spacer * 0.5;
+  color: $color-muted;
+}
+
+.profile-card__role {
+  display: inline-block;
+  padding: 0 ($spacer * 0.75);
+  border-radius: $radius-pill;
+  background-color: rgba($color-primary, 0.08);
+  color: $color-primary;
+  font-size: 0.875rem;
+  font-weight: $font-weight-semibold;
+  line-height: 1.75;
+}
+
+.profile-card__bio {
+  margin: ($spacer * 1.25) 0 0;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.profile-card__stats {
+  display: flex;
+  justify-content: center;
+  gap: $spacer * 2;
+  margin: ($spacer * 1.5) 0 $spacer;
+  padding-block: $spacer;
+  border-block: 1px solid $color-border;
+
+  dt {
+    font-size: 0.8125rem;
+    font-weight: $font-weight-regular;
+    color: $color-muted;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: $font-weight-bold;
+    color: $color-ink;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+.profile-card__since {
+  font-size: 0.875rem;
+  color: $color-muted;
+}
+
+.profile-form__title {
+  margin-bottom: $spacer * 1.25;
+  font-size: 1.25rem;
+}

@@ -1,0 +1,9 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Uso: @include mq(md) { ... }
+@mixin mq($breakpoint) {
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}

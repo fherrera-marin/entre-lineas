@@ -1,0 +1,127 @@
+@use "../abstracts" as *;
+
+// Header principal. La estructura y el menú móvil los gestiona la navbar de Bootstrap;
+// aquí solo se ajusta la apariencia.
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: rgba($color-bg, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-border;
+
+  .navbar {
+    padding-block: $spacer * 0.625;
+  }
+
+  // Marca: símbolo + "Entre" en azul noche + "Líneas" en violeta (como el logo)
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: $spacer * 0.5;
+    font-size: 1.25rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: -0.02em;
+    color: $color-ink;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+
+    &:hover,
+    &:focus {
+      color: $color-ink;
+    }
+  }
+
+  .navbar-toggler {
+    border-color: $color-border;
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($color-primary, 0.25);
+    }
+  }
+
+  .nav-link {
+    font-weight: $font-weight-semibold;
+    color: $color-muted;
+    border-radius: $radius-pill;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-primary;
+    }
+
+    // Página actual
+    &[aria-current="page"] {
+      color: $color-primary;
+    }
+
+    @include mq(lg) {
+      padding-inline: $spacer;
+
+      &:hover,
+      &:focus-visible {
+        background-color: $color-bg-subtle;
+      }
+
+      &[aria-current="page"] {
+        background-color: rgba($color-primary, 0.08);
+      }
+    }
+  }
+}
+
+// Menú de usuario (avatar + nombre + desplegable)
+body > header .user-menu {
+  .nav-link {
+    @include mq(lg) {
+      padding-block: $spacer * 0.25;
+      padding-inline: ($spacer * 0.25) ($spacer * 0.75);
+    }
+
+    &.show {
+      color: $color-primary;
+      background-color: $color-bg-subtle;
+    }
+  }
+
+  .user-menu__avatar {
+    box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px rgba($color-primary, 0.35);
+    transition: box-shadow 0.15s ease;
+  }
+
+  .nav-link:hover .user-menu__avatar,
+  .nav-link.show .user-menu__avatar {
+    box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px $color-primary;
+  }
+
+  .dropdown-menu {
+    --bs-dropdown-min-width: 14rem;
+    --bs-dropdown-border-color: #{$color-border};
+    --bs-dropdown-border-radius: #{$radius};
+    --bs-dropdown-link-hover-bg: #{$color-bg-subtle};
+    --bs-dropdown-link-hover-color: #{$color-primary};
+    --bs-dropdown-link-active-bg: #{$color-primary};
+    --bs-dropdown-padding-x: #{$spacer * 0.375};
+    --bs-dropdown-item-border-radius: #{$radius * 0.66};
+    margin-top: $spacer * 0.5;
+    box-shadow: 0 1rem 2rem -0.75rem rgba($color-ink, 0.25);
+  }
+
+  .dropdown-item {
+    font-weight: $font-weight-semibold;
+    font-size: 0.9375rem;
+  }
+
+  // En móvil el menú se despliega dentro del colapsable: plano, sin sombra
+  @media (max-width: 991.98px) {
+    .dropdown-menu {
+      box-shadow: none;
+      border: 0;
+      background-color: $color-bg-subtle;
+    }
+  }
+}

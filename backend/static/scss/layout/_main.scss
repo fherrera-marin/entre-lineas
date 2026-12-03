@@ -1,0 +1,14 @@
+@use "../abstracts" as *;
+
+// Footer siempre abajo aunque la página tenga poco contenido
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh; // corrige la barra del navegador en móvil
+}
+
+.site-main {
+  flex: 1 0 auto;
+  padding-block: $spacer * 2;
+}

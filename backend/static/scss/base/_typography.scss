@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+// Plus Jakarta Sans solo se carga en 400/600/800: se evitan los pesos 300/500
+// que Bootstrap usa por defecto en títulos y en las clases .display-*.
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: $font-weight-bold;
+  color: $color-ink;
+}
+
+.display-1, .display-2, .display-3,
+.display-4, .display-5, .display-6 {
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+// Texto con el degradado violeta → lavanda del logo
+.text-gradient {
+  background: $gradient-brand;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -1,0 +1,70 @@
+{% extends "core/layout/layout.html" %}
+{% load static crispy_forms_tags %}
+
+{% block head_title %}Mi perfil{% endblock head_title %}
+
+{% block page_content %}
+{% with user=request.user %}
+    <h1 class="mb-4">Mi perfil</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <aside class="profile-card">
+                {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="" width="112" height="112" class="profile-card__avatar object-fit-cover">
+                {% else %}
+                <img src="{% static 'img/avatar-default.svg' %}" alt="" width="112" height="112" class="profile-card__avatar">
+                {% endif %}
+
+                <h2 class="profile-card__name">{{ user.get_full_name|default:user.username }}</h2>
+                <p class="profile-card__username">@{{ user.username }}</p>
+                <span class="profile-card__role">{{ user.get_role_display }}</span>
+
+                {% if user.bio %}
+                <p class="profile-card__bio">{{ user.bio|linebreaksbr }}</p>
+                {% endif %}
+
+                <dl class="profile-card__stats">
+                    {% if user.is_writer %}
+                    <div>
+                        <dt>Artículos publicados</dt>
+                        <dd>{{ published_count }}</dd>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <dt>Comentarios</dt>
+                        <dd>{{ comments_count }}</dd>
+                    </div>
+                </dl>
+
+                <p class="profile-card__since">Miembro desde {{ user.date_joined|date:"F Y" }}</p>
+
+                {% if user.is_writer %}
+                <a href="{% url 'articles:my-articles' %}" class="btn btn-outline-primary w-100">Ver mis artículos</a>
+                {% endif %}
+            </aside>
+        </div>
+
+        <div class="col-lg-8">
+            <section class="profile-form" aria-labelledby="profile-form-title">
+                <h2 id="profile-form-title" class="profile-form__title">Editar perfil</h2>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">{{ form.first_name|as_crispy_field }}</div>
+                        <div class="col-md-6">{{ form.last_name|as_crispy_field }}</div>
+                    </div>
+                    {{ form.email|as_crispy_field }}
+                    {{ form.bio|as_crispy_field }}
+                    {{ form.avatar|as_crispy_field }}
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+{% endwith %}
+{% endblock page_content %}

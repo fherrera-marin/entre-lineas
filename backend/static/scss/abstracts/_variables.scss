@@ -1,0 +1,35 @@
+// Paleta sacada de static/img/logo.png
+$color-ink: #0b1236;          // azul noche de "Entre"
+$color-primary: #5527ee;      // violeta de "Líneas"
+$color-primary-dark: #4318cf;
+$color-accent: #8b5cf6;       // lavanda de la ola y el lápiz
+$color-line: #a3abcb;         // gris lavanda de las líneas del documento
+
+$color-text: $color-ink;
+$color-muted: #5b6385;
+$color-bg: #ffffff;
+$color-bg-subtle: #f6f4ff;    // fondo lavanda muy suave
+$color-border: #e7e3fa;
+
+// Degradado de marca (ola del logo)
+$gradient-brand: linear-gradient(90deg, $color-primary 0%, $color-accent 100%);
+
+// Tipografía
+$font-family-base: "Plus Jakarta Sans", system-ui, sans-serif;
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 800;
+
+// Espaciado y forma
+$spacer: 1rem;
+$radius: 0.75rem;
+$radius-pill: 50rem;
+
+// Breakpoints (los mismos que Bootstrap 5)
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
